@@ -235,10 +235,6 @@ if (stage && canvas) {
         context.fillText("VISUAL PRODUCT SAMPLE", 92, 306);
         context.font = "400 25px Arial, sans-serif";
         context.fillText("NOT A PAYMENT CARD", 92, 355);
-        context.font = "600 35px Arial, sans-serif";
-        context.fillText("4826 1930 7754 2061", 92, 445);
-        context.font = "500 22px Arial, sans-serif";
-        context.fillText("SAMPLE NUMBER · NOT VALID", 92, 493);
         context.font = "600 20px Arial, sans-serif";
         context.textAlign = "right";
         context.fillText("DEMO ONLY", width - 90, height - 84);
@@ -273,11 +269,10 @@ if (stage && canvas) {
 
         context.fillStyle = colors.ink;
         context.font = "500 31px Arial, sans-serif";
-        context.font = "600 28px Arial, sans-serif";
-        context.fillText("QADAMBOYEV BOBURJON", 96, 488);
+        context.fillText("0000  0000  0000  0000", 96, 506);
         context.font = "500 20px Arial, sans-serif";
         context.fillStyle = colors.accent;
-        context.fillText("VISUAL SAMPLE · NOT A PAYMENT CARD", 98, 540);
+        context.fillText("SAMPLE DESIGN", 98, 560);
         context.textAlign = "right";
         context.fillStyle = colors.ink;
         context.font = "700 27px Arial, sans-serif";
@@ -424,7 +419,7 @@ if (stage && canvas) {
       setFinish(event.detail && event.detail.finish);
     });
 
-      const handleResize = () => {
+    const resizeObserver = new ResizeObserver(() => {
       const bounds = stage.getBoundingClientRect();
       const width = Math.max(1, Math.round(bounds.width));
       const height = Math.max(1, Math.round(bounds.height));
@@ -433,10 +428,8 @@ if (stage && canvas) {
       camera.position.z = width < 520 ? 7.8 : 7.1;
       camera.updateProjectionMatrix();
       render();
-      };
-    const resizeObserver = new ResizeObserver(handleResize);
+    });
     resizeObserver.observe(stage);
-    handleResize();
 
     setFinish(stage.dataset.finish || "black");
     stage.classList.add("is-ready");
