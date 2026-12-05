@@ -442,7 +442,7 @@ if (stage && canvas) {
     stage.classList.add("is-ready");
     if (loading) loading.textContent = "";
   } catch (error) {
-    if (loading) loading.textContent = "3D animatsiya ochilmadi — karta maketi ko‘rsatilmoqda.";
+    if (loading) loading.textContent = "3D namuna ko‘rinmadi — haqiqiy karta suratini ko‘ring.";
     stage.classList.add("has-fallback");
     console.error("3D card could not be initialized.", error);
   }

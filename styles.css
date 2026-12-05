@@ -71,21 +71,7 @@ h1 em, h2 em { color: var(--gold); font-family: var(--serif); font-weight: 400; 
 .card-stage::before { position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.035); content: ""; pointer-events: none; }
 .card-stage canvas { position: absolute; z-index: 2; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .card-stage canvas:active { cursor: grabbing; }
-.card-fallback { position: absolute; z-index: 1; top: 50%; left: 50%; width: min(76%, 430px); aspect-ratio: 1.586; transform: translate(-50%,-50%) rotate(-7deg); transition: opacity .4s; }
-.fallback-card-face { position: absolute; inset: 0; overflow: hidden; border: 1px solid rgba(239,217,170,.68); border-radius: 12px; background: linear-gradient(128deg,#666052 0%,#292a29 23%,#111416 59%,#353536 78%,#7b6745 100%); color: #f0e9dc; box-shadow: inset 0 0 0 5px rgba(255,255,255,.045),inset 0 0 45px rgba(216,183,119,.12),0 32px 70px rgba(0,0,0,.58); }
-.fallback-card-face::before { position: absolute; inset: 7%; border: 1px solid rgba(228,201,146,.38); border-radius: 8px; content: ""; }
-.fallback-card-face::after { position: absolute; top: -35%; right: -8%; width: 36%; height: 170%; content: ""; transform: rotate(26deg); background: linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent); }
-.fallback-brand { position: absolute; top: 14%; left: 12%; z-index: 1; font: 700 clamp(9px,1.1vw,13px)/1 var(--display); letter-spacing: .15em; }
-.fallback-brand b { color: var(--gold-light); }
-.fallback-chip { position: absolute; top: 40%; left: 13%; z-index: 1; display: grid; width: 13%; height: 22%; grid-template-columns: 1fr 1fr; border: 1px solid rgba(255,235,190,.86); border-radius: 5px; background: linear-gradient(135deg,#d9c58f,#806c42 50%,#d2bd85); box-shadow: inset 0 0 0 2px rgba(35,30,20,.24),0 2px 8px rgba(0,0,0,.24); }
-.fallback-chip i { border: 1px solid rgba(54,45,28,.62); }
-.fallback-chip i:nth-child(1) { border-radius: 4px 0 0 0; }
-.fallback-chip i:nth-child(2) { border-radius: 0 4px 0 0; }
-.fallback-chip i:nth-child(3) { grid-column: 1 / -1; border-radius: 0 0 4px 4px; }
-.fallback-name { position: absolute; top: 42%; left: 32%; z-index: 1; font: 600 clamp(8px,1.05vw,12px)/1.45 var(--display); letter-spacing: .13em; text-shadow: 0 1px 5px #000; }
-.fallback-number { position: absolute; bottom: 23%; left: 12%; z-index: 1; font: 500 clamp(8px,1vw,12px)/1 var(--display); letter-spacing: .16em; white-space: nowrap; text-shadow: 0 1px 5px #000; }
-.fallback-demo { position: absolute; bottom: 12%; left: 12%; z-index: 1; color: #d8c396; font: 600 clamp(5px,.58vw,7px)/1 var(--display); letter-spacing: .16em; }
-.fallback-ornament { position: absolute; top: 31%; right: 12%; color: rgba(229,203,156,.48); font: 500 clamp(26px,5vw,54px)/1 var(--serif); }
+.card-fallback { position: absolute; z-index: 1; top: 50%; left: 50%; width: min(76%, 430px); aspect-ratio: 1.586; transform: translate(-50%,-50%) rotate(-7deg); object-fit: cover; border: 1px solid rgba(214,177,109,.35); box-shadow: 0 32px 70px rgba(0,0,0,.48); transition: opacity .4s; }
 .card-stage.is-ready .card-fallback { opacity: 0; }
 .stage-loading { position: absolute; z-index: 3; right: 16px; bottom: 14px; margin: 0; color: var(--muted); font-size: 10px; }
 .card-stage.is-ready .stage-loading { display: none; }

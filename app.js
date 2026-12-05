@@ -56,7 +56,7 @@ if (stageLoading) {
   window.setTimeout(() => {
     const stage = document.querySelector('#card-stage');
     if (stage && !stage.classList.contains('is-ready')) {
-      stageLoading.textContent = '3D animatsiya yuklanmadi. Karta maketi ko‘rsatilmoqda.';
+      stageLoading.textContent = '3D ko‘rinish yuklanmadi. Haqiqiy namuna surati ko‘rsatilmoqda.';
     }
   }, 12000);
 }
