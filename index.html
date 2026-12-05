@@ -1,186 +1,73 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="uz">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0d0f" />
-    <meta name="description" content="Khorezm Card — shaxsiy dizayndagi metall karta namunalari. Kolleksiyani ko‘ring va buyurtma tafsilotlarini WhatsApp orqali kelishing." />
-    <title>Khorezm Card — metall kartada sizning uslubingiz</title>
+    <meta name="theme-color" content="#101310" />
+    <meta name="description" content="Khorezm Card — shaxsiy uslubingizdagi metall karta. O‘z dizayningizni tanlang va buyurtma bering." />
+    <title>Khorezm Card — O‘z uslubingiz. Metall karta.</title>
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="uz_UZ" />
-    <meta property="og:title" content="Khorezm Card — Oddiy karta emas" />
-    <meta property="og:description" content="Premium metall karta namunalari. Dizaynni tanlang, xizmat tafsilotlarini biz bilan kelishing." />
+    <meta property="og:title" content="Khorezm Card — O‘z uslubingiz. Metall karta." />
+    <meta property="og:description" content="Khorezm Card — shaxsiy uslubingizdagi metall karta. O‘z dizayningizni tanlang va buyurtma bering." />
     <meta property="og:image" content="https://boburjon79.github.io/khorezm-card/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Khorezm Card oltin naqshli metall karta namunasi" />
+    <meta property="og:image:alt" content="Khorezm Card — qora fonda oltin naqshli metall karta" />
     <meta property="og:url" content="https://boburjon79.github.io/khorezm-card/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Khorezm Card — metall kartada sizning uslubingiz" />
-    <meta name="twitter:description" content="Metall karta namunalari va individual dizayn haqida." />
-    <meta name="twitter:image" content="https://boburjon79.github.io/khorezm-card/preview.jpg" />
-    <link rel="canonical" href="https://boburjon79.github.io/khorezm-card/" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <script type="importmap">
-      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
-    </script>
     <script src="app.js" defer></script>
-    <script type="module" src="assets/js/card-3d.js"></script>
+    <link rel="canonical" href="https://boburjon79.github.io/khorezm-card/" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Asosiy mazmunga o‘tish</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Khorezm Card bosh sahifa">
-        <img class="brand-logo" src="logo.svg" alt="" aria-hidden="true" />
+      <a class="brand" href="index.html#top" aria-label="Khorezm Card bosh sahifa">
+        <img class="brand-logo" src="logo.svg?v=6" alt="" aria-hidden="true" />
         <span class="brand-name">KHOREZM<span>CARD</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Menyuni ochish">
-        <span></span><span></span>
-      </button>
-      <nav class="main-nav" id="main-navigation" aria-label="Asosiy menyu">
-        <a href="#collection">Kolleksiya</a>
-        <a href="#process">Jarayon</a>
-        <a href="#faq">Savollar</a>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a class="home-link" href="index.html">Home</a>
+        <a href="karta-haqida.html">Karta haqida</a>
+        <a href="afzalliklar.html">Afzalliklar</a>
+        <a href="savollar.html">Savollar</a>
       </nav>
       <a class="header-order" href="buyurtma.html">Buyurtma berish <span aria-hidden="true">↗</span></a>
     </header>
-
-    <main id="main">
-      <section class="hero section-shell" id="top">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-line"></span> Xorazmdan · shaxsiy dizayn</p>
-          <h1>Oddiy karta emas.<br /><em>Bu — sizning uslubingiz.</em></h1>
-          <p class="hero-lede">Premium metall karta namunalari. Siz uchun individual dizayn va o‘ziga xos ko‘rinish.</p>
+    <main id="top">
+<section class="hero page-shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> Xorazmdan — siz uchun</div>
+          <h1><span class="title-line">Shaxsiy uslub.</span><br /><em class="title-line title-accent">Metall mahorat.</em></h1>
+          <p class="hero-lede">Mavjud bank kartangiz chipi ko‘chirilgan, siz tanlagan naqsh bilan tayyorlanadigan dekorativ metall karta. Buyurtmadan oldin karta mosligini aniqlashtiramiz.</p>
           <div class="hero-actions">
-            <a class="button button-primary" data-order-link href="buyurtma.html">Buyurtma berish <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="#collection">Kartalarni ko‘rish <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="buyurtma.html">Kartamni buyurtma qil <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="karta-haqida.html">Batafsil ma’lumot <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-note"><span class="note-dot"></span><span>Bu sahifadagi 3D karta — vizual namuna, to‘lov kartasi emas.</span></div>
-        </div>
-        <div class="hero-visual" data-reveal>
-          <div class="stage-light" aria-hidden="true"></div>
-          <div class="card-stage" id="card-stage" data-finish="black" aria-label="Aylantirib ko‘rish mumkin bo‘lgan Khorezm Card vizual namunasi">
-            <div class="card-shadow" aria-hidden="true"></div>
-            <img class="card-fallback" src="photo_2026-12-04_20-47-18.jpg" alt="Oltin rangli, Xorazm naqshlari tushirilgan haqiqiy karta namunasi" />
-            <canvas id="metal-card-canvas" aria-hidden="true"></canvas>
-            <p class="stage-loading" id="stage-loading" role="status">3D namuna yuklanmoqda…</p>
-            <span class="stage-badge">VIZUAL NAMUNA</span>
+          <div class="hero-proof">
+            <span class="proof-icon" aria-hidden="true">✳</span>
+            <span><strong>1–2 kunda</strong><small>tayyorlash muddati</small></span>
+            <span class="proof-divider"></span>
+            <span><strong>200 000 so‘mdan</strong><small>materialga qarab</small></span>
+            <span class="proof-divider proof-divider-delivery"></span>
+            <span><strong>Bepul yetkazish</strong><small>Xorazm viloyati bo‘ylab</small></span>
           </div>
-          <div class="stage-controls">
-            <span id="card-instruction">Kartani sichqoncha yoki barmoq bilan aylantiring</span>
-            <button id="reset-card-view" type="button">Ko‘rinishni tiklash</button>
-          </div>
-          <p class="stage-finish" aria-live="polite">Tanlangan namuna: <strong id="active-finish-name">Black Titanium</strong></p>
         </div>
-      </section>
 
-      <section class="collection section-shell" id="collection" aria-labelledby="collection-title">
-        <div class="section-heading" data-reveal>
-          <p class="eyebrow">01 / NAMUNALAR</p>
-          <h2 id="collection-title">O‘zingizga mos <em>ko‘rinishni tanlang.</em></h2>
-          <p>Quyidagilar vizual namunalar. Yakuniy dizayn va xizmat tafsilotlarini buyurtma paytida kelishamiz.</p>
+        <div class="hero-art hero-art-real" aria-label="Khorezm Card metall kartasining haqiqiy namunasi">
+          <div class="photo-halo" aria-hidden="true"></div>
+          <figure class="hero-product-frame" aria-live="off">
+            <img id="hero-product-image" src="assets/images/products/barcelona-gold.jpg" alt="Oltin rangli metall kartada Barcelona logotipi namunasi" fetchpriority="high" />
+            
+          </figure>
         </div>
-        <div class="collection-grid">
-          <article class="finish-card" data-reveal>
-            <button class="finish-select" type="button" data-finish-select="black" aria-pressed="true">
-              <span class="mini-card mini-black" aria-hidden="true"><span class="mini-brand">KHOREZM <b>CARD</b></span><span class="mini-chip"></span><span class="mini-number">0000 · 0000 · 0000 · 0000</span><span class="mini-motif"></span></span>
-              <span class="finish-meta"><span><b>Black Titanium</b><small>Grafit rangli ko‘rinish</small></span><span class="finish-arrow">Ko‘rish ↗</span></span>
-            </button>
-            <span class="finish-label">QORA KO‘RINISH</span>
-          </article>
-          <article class="finish-card" data-reveal>
-            <button class="finish-select" type="button" data-finish-select="gold" aria-pressed="false">
-              <span class="mini-card mini-gold" aria-hidden="true"><span class="mini-brand">KHOREZM <b>CARD</b></span><span class="mini-chip"></span><span class="mini-number">0000 · 0000 · 0000 · 0000</span><span class="mini-motif"></span></span>
-              <span class="finish-meta"><span><b>Gold Edition</b><small>Oltin tusli ko‘rinish</small></span><span class="finish-arrow">Ko‘rish ↗</span></span>
-            </button>
-            <span class="finish-label">OLTIN RANG</span>
-          </article>
-          <article class="finish-card" data-reveal>
-            <button class="finish-select" type="button" data-finish-select="silver" aria-pressed="false">
-              <span class="mini-card mini-silver" aria-hidden="true"><span class="mini-brand">KHOREZM <b>CARD</b></span><span class="mini-chip"></span><span class="mini-number">0000 · 0000 · 0000 · 0000</span><span class="mini-motif"></span></span>
-              <span class="finish-meta"><span><b>Silver Edition</b><small>Kumush rangli ko‘rinish</small></span><span class="finish-arrow">Ko‘rish ↗</span></span>
-            </button>
-            <span class="finish-label">KUMUSH RANG</span>
-          </article>
-          <article class="finish-card" data-reveal>
-            <button class="finish-select" type="button" data-finish-select="carbon" aria-pressed="false">
-              <span class="mini-card mini-carbon" aria-hidden="true"><span class="mini-brand">KHOREZM <b>CARD</b></span><span class="mini-chip"></span><span class="mini-number">0000 · 0000 · 0000 · 0000</span><span class="mini-motif"></span></span>
-              <span class="finish-meta"><span><b>Carbon Edition</b><small>To‘q teksturali ko‘rinish</small></span><span class="finish-arrow">Ko‘rish ↗</span></span>
-            </button>
-            <span class="finish-label">TEKSTURALI KO‘RINISH</span>
-          </article>
-        </div>
-        <div class="collection-foot"><span>Namuna raqami: faqat ko‘rgazmali maket.</span><a class="text-link" data-order-link href="buyurtma.html">Shu ko‘rinish bo‘yicha so‘rash <span aria-hidden="true">↗</span></a></div>
-      </section>
-
-      <section class="real-work section-shell" id="real-samples" aria-labelledby="real-title">
-        <div class="section-heading section-heading-row" data-reveal>
-          <div><p class="eyebrow">02 / HAQIQIY SURATLAR</p><h2 id="real-title">Mavjud karta <em>namunalari.</em></h2></div>
-          <p>Saytdagi suratlar mahsulot namunalarini ko‘rsatadi. Dizayn tafsilotlari buyurtma oldidan kelishiladi.</p>
-        </div>
-        <div class="photo-grid">
-          <figure class="sample-photo" data-reveal><img src="photo_2026-12-04_20-47-18.jpg" alt="O‘zbekiston naqshlari tushirilgan oltin rangli karta namunasi" loading="lazy" decoding="async" /><figcaption><span>XIVA</span><b>Milliy naqsh</b></figcaption></figure>
-          <figure class="sample-photo" data-reveal><img src="photo_2026-12-04_20-47-24.jpg" alt="New York manzarasi tushirilgan oltin rangli karta namunasi" loading="lazy" decoding="async" /><figcaption><span>NEW YORK</span><b>Shahar manzarasi</b></figcaption></figure>
-          <figure class="sample-photo" data-reveal><img src="photo_2026-12-04_20-47-29.jpg" alt="Dekorativ naqsh tushirilgan oltin rangli karta namunasi" loading="lazy" decoding="async" /><figcaption><span>MAXSUS DIZAYN</span><b>Dekorativ naqsh</b></figcaption></figure>
-          <figure class="sample-photo" data-reveal><img src="photo_2026-12-04_20-47-32.jpg" alt="London ko‘prigi tasvirlangan oltin rangli karta namunasi" loading="lazy" decoding="async" /><figcaption><span>LONDON</span><b>Shahar manzarasi</b></figcaption></figure>
-        </div>
-      </section>
-
-      <section class="features section-shell" id="features" aria-labelledby="features-title">
-        <div class="section-heading" data-reveal><p class="eyebrow">03 / XIZMAT</p><h2 id="features-title">Muhim jihatlar <em>bir joyda.</em></h2></div>
-        <div class="feature-grid">
-          <article class="feature-card" data-reveal><span>01</span><h3>Individual dizayn</h3><p>Ism, naqsh yoki siz tanlagan rasm bo‘yicha ko‘rinishni kelishamiz.</p></article>
-          <article class="feature-card" data-reveal><span>02</span><h3>Metall ko‘rinish</h3><p>Turli rang va dizayn namunalarini tanlab, buyurtma tafsilotlarini aniqlashtiring.</p></article>
-          <article class="feature-card" data-reveal><span>03</span><h3>Buyurtmani kelishish</h3><p>Yakuniy dizayn, xizmat va narx buyurtma tasdiqlanishidan oldin kelishiladi.</p></article>
-          <article class="feature-card" data-reveal><span>04</span><h3>Yetkazib berish</h3><p>Xorazm viloyati bo‘ylab yetkazib berish bepul.</p></article>
-        </div>
-        <p class="safety-note">Bu dekorativ namuna taqdimoti. Bank karta raqami, PIN, CVV yoki parolingizni saytga kiritmang.</p>
-      </section>
-
-      <section class="process section-shell" id="process" aria-labelledby="process-title">
-        <div class="process-intro" data-reveal><p class="eyebrow">04 / QANDAY ISHLAYDI</p><h2 id="process-title">Oddiy va tushunarli <em>jarayon.</em></h2><p>Sayt buyurtmani serverga saqlamaydi. Ma’lumotlarni tekshirib, xizmat tafsilotlarini aloqa orqali kelishasiz.</p></div>
-        <ol class="steps">
-          <li data-reveal><span>01</span><h3>Dizaynni tanlang</h3><p>Namuna yoki o‘zingiz xohlagan ko‘rinishni belgilang.</p></li>
-          <li data-reveal><span>02</span><h3>Buyurtma qoldiring</h3><p>Ism va aloqa raqamingizni kiriting. Bank ma’lumotlari kerak emas.</p></li>
-          <li data-reveal><span>03</span><h3>Tafsilotlarni kelishing</h3><p>WhatsApp orqali dizayn, muddat va xizmat shartlarini kelishib olamiz.</p></li>
-        </ol>
-      </section>
-
-      <section class="price-band" id="price">
-        <div class="price-inner section-shell" data-reveal>
-          <div><p class="eyebrow">05 / NARX</p><h2>200 000 <span>so‘mdan</span></h2><p>Yakuniy narx tanlangan dizayn va kelishilgan xizmat tafsilotlariga bog‘liq.</p></div>
-          <a class="button button-primary" data-order-link href="buyurtma.html">Narxni aniqlashtirish <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-
-      <section class="faq-section section-shell" id="faq" aria-labelledby="faq-title">
-        <div class="section-heading" data-reveal><p class="eyebrow">06 / SAVOLLAR</p><h2 id="faq-title">Oldindan bilib <em>oling.</em></h2></div>
-        <div class="faq-list">
-          <details data-reveal><summary>Metall karta qanday tayyorlanadi?<span aria-hidden="true">+</span></summary><p>Avval dizayn, chip mosligi va xizmat shartlarini aniqlashtiramiz. Kelishuvdan keyin tayyor bo‘lish muddatini tasdiqlaymiz.</p></details>
-          <details data-reveal><summary>Buyurtma qancha vaqtda tayyor bo‘ladi?<span aria-hidden="true">+</span></summary><p>Odatdagi muddat 1–2 kun. Aniq muddatni dizayn va buyurtma tafsilotlarini kelishayotganda tasdiqlaymiz.</p></details>
-          <details data-reveal><summary>Qanday dizaynlarni tanlash mumkin?<span aria-hidden="true">+</span></summary><p>Saytdagi namunalarni ko‘rishingiz yoki o‘zingiz istagan dizayn haqida bizga yozishingiz mumkin. Yakuniy ko‘rinish oldindan kelishiladi.</p></details>
-          <details data-reveal><summary>Yetkazib berish qanday amalga oshiriladi?<span aria-hidden="true">+</span></summary><p>Xorazm viloyati bo‘ylab yetkazib berish bepul. Manzil va vaqt buyurtma paytida kelishiladi.</p></details>
-          <details data-reveal><summary>Narx qanday belgilanadi?<span aria-hidden="true">+</span></summary><p>Boshlang‘ich narx 200 000 so‘mdan. Yakuniy narx tanlangan dizayn va kelishilgan xizmat tafsilotlariga qarab belgilanadi.</p></details>
-          <details data-reveal><summary>Sayt buyurtmamni saqlaydimi?<span aria-hidden="true">+</span></summary><p>Yo‘q. Forma WhatsApp’da tayyor xabar ochadi. Xabarni tekshirib, o‘zingiz yuborasiz. Keyin buyurtma tafsilotlarini aloqa orqali tasdiqlaysiz.</p></details>
-        </div>
-        <a class="text-link faq-more" href="savollar.html">Barcha savollar va yordam <span aria-hidden="true">↗</span></a>
-      </section>
-
-      <section class="contact-cta section-shell" aria-label="Bog‘lanish">
-        <div data-reveal><p class="eyebrow">SAVOLLARINGIZ BORMI?</p><h2>Dizayningizni <em>birga kelishamiz.</em></h2></div>
-        <div class="contact-actions" data-reveal><a class="button button-primary" href="buyurtma.html">Buyurtma berish <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://t.me/khorezmcards" target="_blank" rel="noopener noreferrer">Telegram orqali yozish <span aria-hidden="true">↗</span></a></div>
+      </section><section class="ticker" aria-label="Xizmat xususiyatlari">
+        <div class="ticker-track"><span>METALL KARTA</span><b>✳</b><span>SHAXSIY DIZAYN</span><b>✳</b><span>QO‘LINGIZGA OLGANDA TO‘LOV</span><b>✳</b><span>1–2 KUNDA TAYYOR</span><b>✳</b><span>METALL KARTA</span><b>✳</b><span>SHAXSIY DIZAYN</span><b>✳</b><span>QO‘LINGIZGA OLGANDA TO‘LOV</span><b>✳</b><span>1–2 KUNDA TAYYOR</span><b>✳</b></div>
       </section>
     </main>
-    <footer class="site-footer">
-      <a class="brand footer-brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="" aria-hidden="true" /><span class="brand-name">KHOREZM<span>CARD</span></span></a>
-      <nav aria-label="Pastki menyu"><a href="#collection">Kolleksiya</a><a href="karta-haqida.html">Karta haqida</a><a href="savollar.html">Savollar</a></nav>
-      <div class="footer-contact"><a href="tel:+998996084025">+998 99 608 4025</a><a href="https://t.me/khorezmcards" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div>
-      <small>© <span id="year">2026</span> Khorezm Card · Vizual namuna</small>
-    </footer>
+
   </body>
 </html>

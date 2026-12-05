@@ -1,42 +1,60 @@
-document.documentElement.classList.add('js');
-
-const finishNames = {
-  black: 'Black Titanium',
-  gold: 'Gold Edition',
-  silver: 'Silver Edition',
-  carbon: 'Carbon Edition',
-};
+const orderForm = document.querySelector('#order-form');
+const fileInput = document.querySelector('#design-image');
+const fileLabel = document.querySelector('#file-label');
+const imagePreview = document.querySelector('#image-preview');
+const previewImage = document.querySelector('#preview-img');
+const previewName = document.querySelector('#preview-name');
+const statusMessage = document.querySelector('#form-status');
+const removeImageButton = document.querySelector('#remove-image');
+const problemForm = document.querySelector('#problem-form');
+const maxImageBytes = 8 * 1024 * 1024;
+let imageObjectUrl = '';
 
 const year = document.querySelector('#year');
-if (year) year.textContent = String(new Date().getFullYear());
+if (year) year.textContent = new Date().getFullYear();
 
-const menuToggle = document.querySelector('.menu-toggle');
-const mainNavigation = document.querySelector('#main-navigation');
-if (menuToggle && mainNavigation) {
-  const closeMenu = () => {
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Menyuni ochish');
-    mainNavigation.classList.remove('is-open');
-  };
-  menuToggle.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Menyuni yopish' : 'Menyuni ochish');
-    mainNavigation.classList.toggle('is-open', isOpen);
-  });
-  mainNavigation.addEventListener('click', (event) => {
-    if (event.target.closest('a')) closeMenu();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
+const heroProductImage = document.querySelector('#hero-product-image');
+if (heroProductImage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const heroSlides = [
+    { src: 'assets/images/products/barcelona-gold.jpg', alt: 'Oltin rangli metall kartada Barcelona logotipi namunasi' },
+    { src: 'assets/images/products/porsche-rose-neon.jpg', alt: 'Yorqin chiroqlar fonida Porsche dizaynli metall karta' },
+    { src: 'assets/images/products/porsche-rose-blue.jpg', alt: 'Ko‘k va yashil chiroqlar fonida Porsche dizaynli metall karta' },
+    { src: 'assets/images/products/porsche-rose-interior.jpg', alt: 'Ochiq rangli avtomobil salonida Porsche dizaynli metall karta' },
+    { src: 'photo_2026-12-04_20-47-18.jpg', alt: 'O‘zbekiston milliy naqshli oltin rangli metall karta' },
+    { src: 'photo_2026-12-04_20-47-24.jpg', alt: 'New York manzarali metall karta' },
+    { src: 'photo_2026-12-04_20-47-29.jpg', alt: 'Dekorativ naqshli metall karta' },
+    { src: 'photo_2026-12-04_20-47-32.jpg', alt: 'London manzarali metall karta' },
+  ];
+  let activeSlide = 0;
+
+  heroSlides.forEach((slide) => { new Image().src = slide.src; });
+  window.setInterval(() => {
+    activeSlide = (activeSlide + 1) % heroSlides.length;
+    const slide = heroSlides[activeSlide];
+    heroProductImage.classList.add('is-swapping');
+    window.setTimeout(() => {
+      heroProductImage.src = slide.src;
+      heroProductImage.alt = slide.alt;
+      requestAnimationFrame(() => heroProductImage.classList.remove('is-swapping'));
+    }, 500);
+  }, 5000);
 }
+const revealTargets = document.querySelectorAll(
+  '.hero-copy, .hero-art, .ticker, .about > .section-kicker, .about-grid > *, .about-detail, .about-safety, .gallery-heading, .gallery-item, .feature-card, .safety-note, .order-intro, .order-form, .faq > .section-kicker, .faq > h2, .faq-list, .problem-box, .site-footer',
+);
+revealTargets.forEach((element) => {
+  element.classList.add('reveal');
+  if (element.classList.contains('feature-card')) {
+    const cardIndex = Array.from(element.parentElement.children).indexOf(element);
+    element.style.setProperty('--reveal-delay', `${cardIndex * 90}ms`);
+  }
+  if (element.classList.contains('gallery-item')) {
+    const imageIndex = Array.from(element.parentElement.children).indexOf(element);
+    element.style.setProperty('--reveal-delay', `${imageIndex * 130}ms`);
+  }
+});
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealTargets = document.querySelectorAll('[data-reveal]');
-if (reducedMotion || !('IntersectionObserver' in window)) {
-  revealTargets.forEach((element) => element.classList.add('is-visible'));
-} else {
+if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -44,63 +62,45 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
   revealTargets.forEach((element) => revealObserver.observe(element));
+} else {
+  revealTargets.forEach((element) => element.classList.add('is-visible'));
 }
 
-const finishButtons = document.querySelectorAll('[data-finish-select]');
-const activeFinishName = document.querySelector('#active-finish-name');
-let selectedFinish = 'black';
-const stageLoading = document.querySelector('#stage-loading');
-if (stageLoading) {
-  window.setTimeout(() => {
-    const stage = document.querySelector('#card-stage');
-    if (stage && !stage.classList.contains('is-ready')) {
-      stageLoading.textContent = '3D ko‘rinish yuklanmadi. Haqiqiy namuna surati ko‘rsatilmoqda.';
+if (problemForm) {
+  const problemMessage = document.querySelector('#problem-message');
+  const problemStatus = document.querySelector('#problem-status');
+  const problemFallback = document.querySelector('#problem-fallback');
+
+  problemForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!problemForm.reportValidity()) return;
+
+    const message = problemMessage.value.trim();
+    if (!message) return;
+    const details = [
+      'Assalomu alaykum! Khorezm Card bo‘yicha yordam kerak.',
+      '',
+      `Muammo yoki savol: ${message}`,
+    ].join('\n');
+    const whatsappUrl = `https://wa.me/998996084025?text=${encodeURIComponent(details)}`;
+    problemFallback.href = whatsappUrl;
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
+
+    if (!whatsappWindow) {
+      problemStatus.textContent = 'WhatsApp avtomatik ochilmadi. Quyidagi tugma orqali davom eting.';
+      problemFallback.hidden = false;
+      return;
     }
-  }, 12000);
-}
 
-function selectFinish(finish) {
-  if (!finishNames[finish]) return;
-  selectedFinish = finish;
-  if (activeFinishName) activeFinishName.textContent = finishNames[finish];
-  finishButtons.forEach((button) => {
-    const isSelected = button.dataset.finishSelect === finish;
-    button.setAttribute('aria-pressed', String(isSelected));
+    whatsappWindow.opener = null;
+    problemStatus.textContent = 'Xabar WhatsApp’da tayyor. Tekshirib, yuborish tugmasini bosing.';
+    problemFallback.hidden = true;
   });
-  const cardStage = document.querySelector('#card-stage');
-  if (cardStage) cardStage.dataset.finish = finish;
-  document.querySelectorAll('[data-order-link]').forEach((link) => {
-    link.href = 'buyurtma.html?design=' + encodeURIComponent(finish);
-  });
-  window.dispatchEvent(new CustomEvent('khorezm:finishchange', { detail: { finish } }));
 }
 
-finishButtons.forEach((button) => {
-  button.addEventListener('click', () => selectFinish(button.dataset.finishSelect));
-});
-const params = new URLSearchParams(window.location.search);
-if (params.has('design') && finishNames[params.get('design')]) {
-  selectedFinish = params.get('design');
-}
-
-const orderForm = document.querySelector('#order-form');
 if (orderForm) {
-  const fileInput = document.querySelector('#design-image');
-  const fileLabel = document.querySelector('#file-label');
-  const imagePreview = document.querySelector('#image-preview');
-  const previewImage = document.querySelector('#preview-img');
-  const previewName = document.querySelector('#preview-name');
-  const removeImageButton = document.querySelector('#remove-image');
-  const statusMessage = document.querySelector('#form-status');
-  const fallbackLink = document.querySelector('#form-submit-fallback');
-  const finishSelect = document.querySelector('#selected-design');
-  const maxImageBytes = 8 * 1024 * 1024;
-  let imageObjectUrl = '';
-
-  if (finishSelect && finishNames[selectedFinish]) finishSelect.value = selectedFinish;
-
   function clearImagePreview() {
     if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
     imageObjectUrl = '';
@@ -108,24 +108,26 @@ if (orderForm) {
     imagePreview.hidden = true;
     previewImage.removeAttribute('src');
     previewName.textContent = '';
-    fileLabel.textContent = 'Dizayn rasmini tanlash';
+    fileLabel.textContent = 'Rasm tanlash uchun bosing';
   }
 
   fileInput.addEventListener('change', () => {
     statusMessage.textContent = '';
     const [file] = fileInput.files;
     if (!file) return;
+
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
       clearImagePreview();
-      statusMessage.textContent = 'JPG, PNG yoki WEBP formatidagi rasm tanlang.';
+      statusMessage.textContent = 'Iltimos, JPG, PNG yoki WEBP formatidagi rasm tanlang.';
       return;
     }
     if (file.size > maxImageBytes) {
       clearImagePreview();
-      statusMessage.textContent = 'Rasm hajmi 8 MB dan oshmasligi kerak.';
+      statusMessage.textContent = 'Rasm hajmi 8 MB dan kichik bo‘lishi kerak.';
       return;
     }
+
     if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
     imageObjectUrl = URL.createObjectURL(file);
     previewImage.src = imageObjectUrl;
@@ -139,59 +141,31 @@ if (orderForm) {
   orderForm.addEventListener('submit', (event) => {
     event.preventDefault();
     statusMessage.textContent = '';
-    fallbackLink.hidden = true;
     if (!orderForm.reportValidity()) return;
 
     const formData = new FormData(orderForm);
-    const designKey = formData.get('finish');
-    const designName = finishNames[designKey] || (designKey === 'custom' ? 'O‘zimning dizaynim' : designKey);
     const details = [
-      'Assalomu alaykum! Khorezm Card bo‘yicha buyurtma bermoqchiman.',
+      'Assalomu alaykum! Khorezm Card uchun buyurtma bermoqchiman.',
       '',
-      'Ism: ' + formData.get('name').trim(),
-      'Telefon: ' + formData.get('phone').trim(),
-      'Tanlangan namuna: ' + designName,
-      'Dizayn istagi: ' + (formData.get('preference').trim() || 'Kelishib olamiz'),
-      'Qo‘shimcha izoh: ' + (formData.get('notes').trim() || 'Yo‘q'),
-      'Namuna rasmi: ' + (fileInput.files.length ? 'Tanlangan; chatga o‘zim biriktiraman' : 'Yuborilmagan'),
+      `Ism-familiya: ${formData.get('name').trim()}`,
+      `Telefon: ${formData.get('phone').trim()}`,
+      `Karta ko‘rinishi: ${formData.get('finish')}`,
+      `Kartadagi ism: ${formData.get('cardName').trim() || 'Ko‘rsatilmagan'}`,
+      `Dizayn rasmi: ${fileInput.files.length ? 'Tanlangan — hozir chatga biriktiraman' : 'Hozircha yo‘q'}`,
+      `Qo‘shimcha istak: ${formData.get('notes').trim() || 'Yo‘q'}`,
       '',
-      'Iltimos, yakuniy narx va muddatni tasdiqlang.',
+      'Iltimos, yakuniy narx va tayyor bo‘lish vaqtini ayting.',
     ];
-    const whatsappUrl = 'https://wa.me/998996084025?text=' + encodeURIComponent(details.join('\n'));
-    fallbackLink.href = whatsappUrl;
+    const whatsappUrl = `https://wa.me/998996084025?text=${encodeURIComponent(details.join('\n'))}`;
     const whatsappWindow = window.open(whatsappUrl, '_blank');
     if (!whatsappWindow) {
-      statusMessage.textContent = 'WhatsApp yangi oynada ochilmadi. Quyidagi havolani bosing.';
-      fallbackLink.hidden = false;
+      statusMessage.textContent = 'WhatsApp oynasi ochilmadi. Brauzeringizda yangi oynalarga ruxsat bering yoki telefon raqamiga qo‘ng‘iroq qiling.';
       return;
     }
     whatsappWindow.opener = null;
     statusMessage.textContent = fileInput.files.length
-      ? 'WhatsApp’da xabar tayyor. Tekshirib yuboring va tanlagan rasmingizni chatga alohida biriktiring.'
-      : 'WhatsApp’da xabar tayyor. Tafsilotlarni tekshirib, o‘zingiz yuboring.';
+      ? 'Buyurtma matni tayyor. WhatsApp chatida tanlagan rasmingizni ham alohida yuboring.'
+      : 'Buyurtma matni WhatsApp’da tayyor. Yuborishdan oldin ma’lumotlarni tekshiring.';
   });
-}
 
-const problemForm = document.querySelector('#problem-form');
-if (problemForm) {
-  const problemMessage = document.querySelector('#problem-message');
-  const problemStatus = document.querySelector('#problem-status');
-  const problemFallback = document.querySelector('#problem-fallback');
-  problemForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!problemForm.reportValidity()) return;
-    const url = 'https://wa.me/998996084025?text=' + encodeURIComponent(
-      'Assalomu alaykum! Khorezm Card bo‘yicha savolim bor.\n\n' + problemMessage.value.trim(),
-    );
-    problemFallback.href = url;
-    const whatsappWindow = window.open(url, '_blank');
-    if (!whatsappWindow) {
-      problemStatus.textContent = 'WhatsApp ochilmadi. Quyidagi havolani bosing.';
-      problemFallback.hidden = false;
-      return;
-    }
-    whatsappWindow.opener = null;
-    problemStatus.textContent = 'WhatsApp’da xabar tayyor. Tekshirib, o‘zingiz yuboring.';
-    problemFallback.hidden = true;
-  });
 }
