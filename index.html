@@ -3,50 +3,49 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1112" />
+    <meta name="theme-color" content="#101310" />
     <meta name="description" content="Khorezm Card — shaxsiy uslubingizdagi metall karta. O‘z dizayningizni tanlang va buyurtma bering." />
     <title>Khorezm Card — O‘z uslubingiz. Metall karta.</title>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Khorezm Card — O‘z uslubingiz. Metall karta." />
-    <meta property="og:description" content="Xorazm naqshlari va shaxsiy dizayningiz bilan tayyorlangan metall karta. O‘z uslubingizni metallga muhrlang." />
+    <meta property="og:description" content="Khorezm Card — shaxsiy uslubingizdagi metall karta. O‘z dizayningizni tanlang va buyurtma bering." />
     <meta property="og:image" content="https://boburjon79.github.io/khorezm-card/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Khorezm Card — qora fonda oltin naqshli metall karta" />
     <meta property="og:url" content="https://boburjon79.github.io/khorezm-card/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
-    <link rel="shortcut icon" href="favicon.ico?v=3" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
+    <link rel="canonical" href="https://boburjon79.github.io/khorezm-card/" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Khorezm Card bosh sahifa">
-        <img class="brand-logo" src="logo.svg" alt="" aria-hidden="true" />
+      <a class="brand" href="index.html#top" aria-label="Khorezm Card bosh sahifa">
+        <img class="brand-logo" src="logo.svg?v=6" alt="" aria-hidden="true" />
         <span class="brand-name">KHOREZM<span>CARD</span></span>
       </a>
       <nav class="main-nav" aria-label="Asosiy menyu">
-        <a href="#haqida">Karta haqida</a>
-        <a href="#afzalliklar">Afzalliklar</a>
-        <a href="#savollar">Savollar</a>
+        <a class="home-link" href="index.html">Home</a>
+        <a href="karta-haqida.html">Karta haqida</a>
+        <a href="afzalliklar.html">Afzalliklar</a>
+        <a href="savollar.html">Savollar</a>
       </nav>
-      <a class="header-order" href="#buyurtma">Buyurtma berish <span aria-hidden="true">↗</span></a>
+      <a class="header-order" href="buyurtma.html">Buyurtma berish <span aria-hidden="true">↗</span></a>
     </header>
-
     <main id="top">
-      <section class="hero page-shell">
+<section class="hero page-shell">
         <div class="hero-copy">
           <div class="eyebrow"><span class="live-dot"></span> Xorazmdan — siz uchun</div>
-          <h1><span class="title-line">Uslubingizni</span><br /><em class="title-line title-accent">metallga muhrlang.</em></h1>
-          <p class="hero-lede">Mavjud bank kartangiz chipi ko‘chirilgan, o‘zingiz tanlagan naqsh va tasvir bilan tayyorlangan dekorativ metall karta.</p>
+          <h1><span class="title-line">Shaxsiy uslub.</span><br /><em class="title-line title-accent">Metall mahorat.</em></h1>
+          <p class="hero-lede">Mavjud bank kartangiz chipi ko‘chirilgan, siz tanlagan naqsh bilan tayyorlanadigan dekorativ metall karta. Buyurtmadan oldin karta mosligini aniqlashtiramiz.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#buyurtma">Kartamni buyurtma qil <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#haqida">Batafsil ma’lumot <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="buyurtma.html">Kartamni buyurtma qil <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="karta-haqida.html">Batafsil ma’lumot <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-proof">
             <span class="proof-icon" aria-hidden="true">✳</span>
@@ -60,89 +59,15 @@
 
         <div class="hero-art hero-art-real" aria-label="Khorezm Card metall kartasining haqiqiy namunasi">
           <div class="photo-halo" aria-hidden="true"></div>
-          <figure class="hero-product-frame">
-            <img src="photo_2026-12-04_20-47-18.jpg" alt="O‘zbekiston naqshlari tushirilgan oltin rangli Khorezm Card namunasi" fetchpriority="high" />
-            <figcaption><span>KHOREZM CARD</span><b>Milliy naqsh. Metall mahorat.</b></figcaption>
+          <figure class="hero-product-frame" aria-live="off">
+            <img id="hero-product-image" src="assets/images/products/barcelona-gold.jpg" alt="Oltin rangli metall kartada Barcelona logotipi namunasi" fetchpriority="high" />
+            
           </figure>
-          <div class="photo-seal"><span>Х</span><small>XORAZM<br />NASHQLARI</small></div>
-          <div class="floating-note"><span class="note-star">✳</span><span><b>Haqiqiy namuna</b><small>O‘zingizga mos dizayn tanlang</small></span></div>
-          <div class="art-caption"><span class="caption-line"></span> BUYURTMAGA MOS MAXSUS ISH <span>·</span> 01</div>
         </div>
-        <div class="scroll-hint"><span></span> PASTGA SURING</div>
-      </section>
-
-      <section class="ticker" aria-label="Xizmat xususiyatlari">
+      </section><section class="ticker" aria-label="Xizmat xususiyatlari">
         <div class="ticker-track"><span>METALL KARTA</span><b>✳</b><span>SHAXSIY DIZAYN</span><b>✳</b><span>QO‘LINGIZGA OLGANDA TO‘LOV</span><b>✳</b><span>1–2 KUNDA TAYYOR</span><b>✳</b><span>METALL KARTA</span><b>✳</b><span>SHAXSIY DIZAYN</span><b>✳</b><span>QO‘LINGIZGA OLGANDA TO‘LOV</span><b>✳</b><span>1–2 KUNDA TAYYOR</span><b>✳</b></div>
-      </section>
-
-      <section class="about section page-shell" id="haqida">
-        <div class="section-kicker">01 / KHOREZM CARD NIMA?</div>
-        <div class="about-grid">
-          <h2>Bu — sizning<br /><em>shaxsiy brendingiz.</em></h2>
-          <div class="about-copy"><p>Khorezm Card — shaxsiy dizayndagi mustaqil dekorativ metall buyum. Mavjud bank kartangizning chipi metall kartaga ko‘chiriladi va u shu orqali ishlaydi.</p><p>Yoqtirgan rasmingiz, ismingiz yoki o‘zingiz tayyorlagan dizayningizni qo‘shing. Chip ko‘chirishdan avval karta mosligini buyurtma paytida aniqlashtiramiz.</p><a class="underlined-link" href="#buyurtma">O‘z dizaynimni tanlayman <span>↗</span></a></div>
-        </div>
-        <div class="gallery-heading"><div><span class="section-kicker">NAMUNALAR GALEREYASI</span><h3>Har birida <em>o‘ziga xos hikoya.</em></h3></div><p>Metall kartalardagi turli naqsh va shahar dizaynlari.</p></div>
-        <div class="gallery-grid" aria-label="Metall karta dizaynlari">
-          <figure class="gallery-item"><img src="photo_2026-12-04_20-47-18.jpg" alt="Xorazm naqshi va O‘zbekiston ramzlari tushirilgan oltin rangli metall karta" loading="lazy" decoding="async" /><figcaption><span>01 / XIVA</span><b>Milliy naqsh</b></figcaption></figure>
-          <figure class="gallery-item"><img src="photo_2026-12-04_20-47-24.jpg" alt="New York manzarasi tushirilgan oltin rangli metall karta" loading="lazy" decoding="async" /><figcaption><span>02 / NEW YORK</span><b>Shahar manzarasi</b></figcaption></figure>
-          <figure class="gallery-item"><img src="photo_2026-12-04_20-47-29.jpg" alt="Dekorativ banknota naqshi uslubidagi oltin rangli metall karta" loading="lazy" decoding="async" /><figcaption><span>03 / MAXSUS DIZAYN</span><b>Dekorativ naqsh</b></figcaption></figure>
-          <figure class="gallery-item"><img src="photo_2026-12-04_20-47-32.jpg" alt="London minoralari tasvirlangan oltin rangli metall karta" loading="lazy" decoding="async" /><figcaption><span>04 / LONDON</span><b>Shahar manzarasi</b></figcaption></figure>
-        </div>
-        <div class="feature-grid" id="afzalliklar">
-          <article class="feature-card"><span class="feature-number">01</span><span class="feature-symbol">◈</span><h3>Metall material</h3><p>Plastik kartadan farqli, mustahkam va uzoq foydalanishga mo‘ljallangan.</p></article>
-          <article class="feature-card"><span class="feature-number">02</span><span class="feature-symbol">✳</span><h3>Faqat sizniki</h3><p>Ism, rasm yoki shaxsiy dizayn — uslubingizni o‘zingiz belgilang.</p></article>
-          <article class="feature-card"><span class="feature-number">03</span><span class="feature-symbol">◷</span><h3>Tez tayyorlanadi</h3><p>Buyurtma tasdiqlangach, karta odatda 1–2 kunda tayyor bo‘ladi.</p></article>
-          <article class="feature-card"><span class="feature-number">04</span><span class="feature-symbol">♡</span><h3>Olib ko‘rib to‘lang</h3><p>To‘lov kartani qo‘lingizga olganingizda amalga oshiriladi.</p></article>
-        </div>
-        <p class="safety-note"><span aria-hidden="true">ⓘ</span> Buyurtma uchun karta raqami, PIN yoki CVV kiritmang. Sayt bank ma’lumotlarini so‘ramaydi.</p>
-      </section>
-
-      <section class="order-section" id="buyurtma">
-        <div class="order-wrap page-shell">
-          <div class="order-intro"><div class="section-kicker">02 / BUYURTMA</div><h2>O‘z kartangizni<br /><em>yaratishni boshlang.</em></h2><p>Ma’lumotlaringizni qoldiring. Buyurtmani WhatsApp orqali yuborasiz, dizayn va narxni birga aniqlashtiramiz.</p>
-            <div class="delivery-badge"><span aria-hidden="true">↗</span><span><b>Xorazm bo‘ylab bepul yetkazib berish</b><small>Viloyat ichida</small></span></div>
-            <div class="price-card"><span class="price-label">BOSHLANG‘ICH NARX</span><strong>200 000 <small>so‘m</small></strong><span class="price-foot">Yakuniy narx material va dizaynga bog‘liq.</span></div>
-            <div class="order-contact"><span class="contact-badge">✆</span><span><small>Savol bormi?</small><a href="tel:+998996084025">+998 99 608 4025</a></span></div>
-            <nav class="contact-socials" aria-label="Khorezm Card ijtimoiy tarmoqlari"><a href="https://t.me/khorezmcards" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a><a href="https://www.instagram.com/khorezm_cards" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a></nav>
-          </div>
-          <form class="order-form" id="order-form">
-            <div class="form-heading"><span>BUYURTMA MA’LUMOTLARI</span><span class="required-note">* majburiy</span></div>
-            <label class="field-label" for="customer-name">Ism va familiya <span>*</span></label>
-            <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="Masalan, Ali Valiyev" required maxlength="80" />
-            <label class="field-label" for="customer-phone">Telefon raqamingiz <span>*</span></label>
-            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required maxlength="20" pattern="[+0-9() -]{9,20}" />
-            <fieldset class="finish-field"><legend class="field-label">Karta ko‘rinishi <span>*</span></legend><div class="finish-options">
-              <label class="finish-option"><input type="radio" name="finish" value="Kumush metall" checked /><span class="swatch swatch-silver"></span><span>Kumush</span></label>
-              <label class="finish-option"><input type="radio" name="finish" value="Qora metall" /><span class="swatch swatch-black"></span><span>Qora</span></label>
-              <label class="finish-option"><input type="radio" name="finish" value="Oltin rang metall" /><span class="swatch swatch-gold"></span><span>Oltin rang</span></label>
-            </div><small class="field-hint">Rang va materialga qarab yakuniy narx o‘zgarishi mumkin.</small></fieldset>
-            <label class="field-label" for="card-name">Kartada yoziladigan ism <span class="optional">(ixtiyoriy)</span></label>
-            <input id="card-name" name="cardName" type="text" placeholder="Masalan, ALI VALIYEV" maxlength="40" />
-            <label class="field-label" for="design-image">Dizayn uchun rasm <span class="optional">(ixtiyoriy)</span></label>
-            <label class="upload-box" for="design-image"><span class="upload-icon">↑</span><span class="upload-copy"><b id="file-label">Rasm tanlash uchun bosing</b><small>JPG, PNG yoki WEBP · 8 MB gacha</small></span><input id="design-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-            <div class="image-preview" id="image-preview" hidden><img id="preview-img" alt="Tanlangan dizayn rasmi" /><span id="preview-name"></span><button type="button" id="remove-image" aria-label="Rasmni olib tashlash">×</button></div>
-            <label class="field-label" for="notes">Qo‘shimcha istak <span class="optional">(ixtiyoriy)</span></label>
-            <textarea id="notes" name="notes" rows="3" maxlength="400" placeholder="Dizayn, rang yoki boshqa istaklaringiz..."></textarea>
-            <button class="button button-submit" type="submit">WhatsApp orqali buyurtma berish <span aria-hidden="true">↗</span></button>
-            <p class="form-privacy">Yuborilgach WhatsApp ochiladi. Tanlagan rasmingizni chatga alohida ilova qiling.</p>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
-
-      <section class="faq section page-shell" id="savollar">
-        <div class="section-kicker">03 / KO‘P SO‘RALADIGAN SAVOLLAR</div><h2>Bilishingiz <em>kerak bo‘lganlar.</em></h2>
-        <div class="faq-list">
-          <details><summary>Metall karta qanday ishlaydi?<span>+</span></summary><p>Bu mustaqil dekorativ metall buyum. Mavjud bank kartangizning chipi unga ko‘chiriladi; chip ko‘chirishdan oldin karta mosligini buyurtma paytida aniqlashtiramiz. Bank karta raqami, PIN yoki CVV ma’lumotlarini yubormang.</p></details>
-          <details><summary>Buyurtmam qachon tayyor bo‘ladi?<span>+</span></summary><p>Odatda dizayn va buyurtma tasdiqlangandan keyin 1–2 kun ichida tayyorlanadi. Aniq muddatni buyurtma paytida kelishib olamiz.</p></details>
-          <details><summary>Narxga nima ta’sir qiladi?<span>+</span></summary><p>Boshlang‘ich narx 200 000 so‘m. Yakuniy narx metall turi, rang va dizayn talabiga qarab farq qilishi mumkin. Buyurtmani tasdiqlashdan oldin narxni siz bilan kelishamiz.</p></details>
-          <details><summary>To‘lov qachon qilinadi?<span>+</span></summary><p>To‘lov kartani qo‘lingizga olganingizda qilinadi. Buyurtma tasdiqlanishida to‘lov tafsilotlarini kelishib olamiz.</p></details>
-          <details><summary>Qayerlarga yetkazib beriladi va narxi qancha?<span>+</span></summary><p>Xorazm viloyati ichida bepul yetkazib beramiz. Yetkazish manzili va vaqtini buyurtma paytida kelishib olamiz.</p></details>
-          <details><summary>Savol yoki muammo bo‘lsa qayerga yozaman?<span>+</span></summary><p>Shu WhatsApp raqamiga yozing: <a class="faq-contact-link" href="https://wa.me/998996084025" target="_blank" rel="noopener noreferrer">+998 99 608 4025</a>.</p></details>
-        </div>
       </section>
     </main>
 
-    <footer class="site-footer"><a class="brand" href="#top"><img class="brand-logo" src="logo.svg" alt="" aria-hidden="true" /><span class="brand-name">KHOREZM<span>CARD</span></span></a><span class="footer-note">O‘Z USLUBINGIZ. O‘Z KARTANGIZ.</span><nav class="footer-social" aria-label="Ijtimoiy tarmoqlar"><a href="https://t.me/khorezmcards" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a><a href="https://www.instagram.com/khorezm_cards" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a></nav><a class="footer-phone" href="tel:+998996084025">+998 99 608 4025 <span>↗</span></a><small>© <span id="year"></span> Khorezm Card</small></footer>
   </body>
 </html>

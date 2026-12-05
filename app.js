@@ -6,13 +6,41 @@ const previewImage = document.querySelector('#preview-img');
 const previewName = document.querySelector('#preview-name');
 const statusMessage = document.querySelector('#form-status');
 const removeImageButton = document.querySelector('#remove-image');
+const problemForm = document.querySelector('#problem-form');
 const maxImageBytes = 8 * 1024 * 1024;
 let imageObjectUrl = '';
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
 
+const heroProductImage = document.querySelector('#hero-product-image');
+if (heroProductImage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const heroSlides = [
+    { src: 'assets/images/products/barcelona-gold.jpg', alt: 'Oltin rangli metall kartada Barcelona logotipi namunasi' },
+    { src: 'assets/images/products/porsche-rose-neon.jpg', alt: 'Yorqin chiroqlar fonida Porsche dizaynli metall karta' },
+    { src: 'assets/images/products/porsche-rose-blue.jpg', alt: 'Ko‘k va yashil chiroqlar fonida Porsche dizaynli metall karta' },
+    { src: 'assets/images/products/porsche-rose-interior.jpg', alt: 'Ochiq rangli avtomobil salonida Porsche dizaynli metall karta' },
+    { src: 'photo_2026-12-04_20-47-18.jpg', alt: 'O‘zbekiston milliy naqshli oltin rangli metall karta' },
+    { src: 'photo_2026-12-04_20-47-24.jpg', alt: 'New York manzarali metall karta' },
+    { src: 'photo_2026-12-04_20-47-29.jpg', alt: 'Dekorativ naqshli metall karta' },
+    { src: 'photo_2026-12-04_20-47-32.jpg', alt: 'London manzarali metall karta' },
+  ];
+  let activeSlide = 0;
+
+  heroSlides.forEach((slide) => { new Image().src = slide.src; });
+  window.setInterval(() => {
+    activeSlide = (activeSlide + 1) % heroSlides.length;
+    const slide = heroSlides[activeSlide];
+    heroProductImage.classList.add('is-swapping');
+    window.setTimeout(() => {
+      heroProductImage.src = slide.src;
+      heroProductImage.alt = slide.alt;
+      requestAnimationFrame(() => heroProductImage.classList.remove('is-swapping'));
+    }, 500);
+  }, 5000);
+}
 const revealTargets = document.querySelectorAll(
-  '.hero-copy, .hero-art, .ticker, .about > .section-kicker, .about-grid > *, .gallery-heading, .gallery-item, .feature-card, .safety-note, .order-intro, .order-form, .faq > .section-kicker, .faq > h2, .faq-list, .site-footer',
+  '.hero-copy, .hero-art, .ticker, .about > .section-kicker, .about-grid > *, .about-detail, .about-safety, .gallery-heading, .gallery-item, .feature-card, .safety-note, .order-intro, .order-form, .faq > .section-kicker, .faq > h2, .faq-list, .problem-box, .site-footer',
 );
 revealTargets.forEach((element) => {
   element.classList.add('reveal');
@@ -40,69 +68,104 @@ if ('IntersectionObserver' in window) {
   revealTargets.forEach((element) => element.classList.add('is-visible'));
 }
 
-function clearImagePreview() {
-  if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
-  imageObjectUrl = '';
-  fileInput.value = '';
-  imagePreview.hidden = true;
-  previewImage.removeAttribute('src');
-  previewName.textContent = '';
-  fileLabel.textContent = 'Rasm tanlash uchun bosing';
+if (problemForm) {
+  const problemMessage = document.querySelector('#problem-message');
+  const problemStatus = document.querySelector('#problem-status');
+  const problemFallback = document.querySelector('#problem-fallback');
+
+  problemForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!problemForm.reportValidity()) return;
+
+    const message = problemMessage.value.trim();
+    if (!message) return;
+    const details = [
+      'Assalomu alaykum! Khorezm Card bo‘yicha yordam kerak.',
+      '',
+      `Muammo yoki savol: ${message}`,
+    ].join('\n');
+    const whatsappUrl = `https://wa.me/998996084025?text=${encodeURIComponent(details)}`;
+    problemFallback.href = whatsappUrl;
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
+
+    if (!whatsappWindow) {
+      problemStatus.textContent = 'WhatsApp avtomatik ochilmadi. Quyidagi tugma orqali davom eting.';
+      problemFallback.hidden = false;
+      return;
+    }
+
+    whatsappWindow.opener = null;
+    problemStatus.textContent = 'Xabar WhatsApp’da tayyor. Tekshirib, yuborish tugmasini bosing.';
+    problemFallback.hidden = true;
+  });
 }
 
-fileInput.addEventListener('change', () => {
-  statusMessage.textContent = '';
-  const [file] = fileInput.files;
-  if (!file) return;
-
-  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-  if (!allowedTypes.includes(file.type)) {
-    clearImagePreview();
-    statusMessage.textContent = 'Iltimos, JPG, PNG yoki WEBP formatidagi rasm tanlang.';
-    return;
-  }
-  if (file.size > maxImageBytes) {
-    clearImagePreview();
-    statusMessage.textContent = 'Rasm hajmi 8 MB dan kichik bo‘lishi kerak.';
-    return;
+if (orderForm) {
+  function clearImagePreview() {
+    if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
+    imageObjectUrl = '';
+    fileInput.value = '';
+    imagePreview.hidden = true;
+    previewImage.removeAttribute('src');
+    previewName.textContent = '';
+    fileLabel.textContent = 'Rasm tanlash uchun bosing';
   }
 
-  if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
-  imageObjectUrl = URL.createObjectURL(file);
-  previewImage.src = imageObjectUrl;
-  previewName.textContent = file.name;
-  fileLabel.textContent = 'Boshqa rasm tanlash';
-  imagePreview.hidden = false;
-});
+  fileInput.addEventListener('change', () => {
+    statusMessage.textContent = '';
+    const [file] = fileInput.files;
+    if (!file) return;
 
-removeImageButton.addEventListener('click', clearImagePreview);
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      clearImagePreview();
+      statusMessage.textContent = 'Iltimos, JPG, PNG yoki WEBP formatidagi rasm tanlang.';
+      return;
+    }
+    if (file.size > maxImageBytes) {
+      clearImagePreview();
+      statusMessage.textContent = 'Rasm hajmi 8 MB dan kichik bo‘lishi kerak.';
+      return;
+    }
 
-orderForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  statusMessage.textContent = '';
-  if (!orderForm.reportValidity()) return;
+    if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
+    imageObjectUrl = URL.createObjectURL(file);
+    previewImage.src = imageObjectUrl;
+    previewName.textContent = file.name;
+    fileLabel.textContent = 'Boshqa rasm tanlash';
+    imagePreview.hidden = false;
+  });
 
-  const formData = new FormData(orderForm);
-  const details = [
-    'Assalomu alaykum! Khorezm Card uchun buyurtma bermoqchiman.',
-    '',
-    `Ism-familiya: ${formData.get('name').trim()}`,
-    `Telefon: ${formData.get('phone').trim()}`,
-    `Karta ko‘rinishi: ${formData.get('finish')}`,
-    `Kartadagi ism: ${formData.get('cardName').trim() || 'Ko‘rsatilmagan'}`,
-    `Dizayn rasmi: ${fileInput.files.length ? 'Tanlangan — hozir chatga biriktiraman' : 'Hozircha yo‘q'}`,
-    `Qo‘shimcha istak: ${formData.get('notes').trim() || 'Yo‘q'}`,
-    '',
-    'Iltimos, yakuniy narx va tayyor bo‘lish vaqtini ayting.',
-  ];
-  const whatsappUrl = `https://wa.me/998996084025?text=${encodeURIComponent(details.join('\n'))}`;
-  const whatsappWindow = window.open(whatsappUrl, '_blank');
-  if (!whatsappWindow) {
-    statusMessage.textContent = 'WhatsApp oynasi ochilmadi. Brauzeringizda yangi oynalarga ruxsat bering yoki telefon raqamiga qo‘ng‘iroq qiling.';
-    return;
-  }
-  whatsappWindow.opener = null;
-  statusMessage.textContent = fileInput.files.length
-    ? 'Buyurtma matni tayyor. WhatsApp chatida tanlagan rasmingizni ham alohida yuboring.'
-    : 'Buyurtma matni WhatsApp’da tayyor. Yuborishdan oldin ma’lumotlarni tekshiring.';
-});
+  removeImageButton.addEventListener('click', clearImagePreview);
+
+  orderForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    statusMessage.textContent = '';
+    if (!orderForm.reportValidity()) return;
+
+    const formData = new FormData(orderForm);
+    const details = [
+      'Assalomu alaykum! Khorezm Card uchun buyurtma bermoqchiman.',
+      '',
+      `Ism-familiya: ${formData.get('name').trim()}`,
+      `Telefon: ${formData.get('phone').trim()}`,
+      `Karta ko‘rinishi: ${formData.get('finish')}`,
+      `Kartadagi ism: ${formData.get('cardName').trim() || 'Ko‘rsatilmagan'}`,
+      `Dizayn rasmi: ${fileInput.files.length ? 'Tanlangan — hozir chatga biriktiraman' : 'Hozircha yo‘q'}`,
+      `Qo‘shimcha istak: ${formData.get('notes').trim() || 'Yo‘q'}`,
+      '',
+      'Iltimos, yakuniy narx va tayyor bo‘lish vaqtini ayting.',
+    ];
+    const whatsappUrl = `https://wa.me/998996084025?text=${encodeURIComponent(details.join('\n'))}`;
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
+    if (!whatsappWindow) {
+      statusMessage.textContent = 'WhatsApp oynasi ochilmadi. Brauzeringizda yangi oynalarga ruxsat bering yoki telefon raqamiga qo‘ng‘iroq qiling.';
+      return;
+    }
+    whatsappWindow.opener = null;
+    statusMessage.textContent = fileInput.files.length
+      ? 'Buyurtma matni tayyor. WhatsApp chatida tanlagan rasmingizni ham alohida yuboring.'
+      : 'Buyurtma matni WhatsApp’da tayyor. Yuborishdan oldin ma’lumotlarni tekshiring.';
+  });
+
+}
