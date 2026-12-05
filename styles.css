@@ -959,6 +959,22 @@ h1 em, h2 em { color: #d5ad69; }
 .finish-option { min-height: 42px; border-radius: 5px; }
 .upload-box { border-radius: 5px; }
 .button-submit { min-height: 52px; border-radius: 6px; }
+
+/* The about page is a text-first information page, separate from the home hero. */
+.about-page { max-width: 1040px; }
+.about-info-head { max-width: 760px; padding: 24px 0 38px; border-bottom: 1px solid rgba(244,238,226,.13); }
+.about-info-head h1 { margin: 18px 0 14px; color: #f4eee2; font: 500 clamp(35px,4.7vw,54px)/1.08 Georgia,"Times New Roman",serif; letter-spacing: -.045em; }
+.about-info-head > p { max-width: 690px; margin: 0; color: #c1b9aa; font-size: 14px; line-height: 1.9; }
+.about-page .about-section-heading { margin-top: 42px; }
+.about-page .about-section-heading h2 { font-size: clamp(26px,3vw,36px); }
+.about-page .about-bottom-note { grid-template-columns: auto 1fr; }
+@media (max-width: 620px) {
+  .about-info-head { padding-top: 10px; padding-bottom: 28px; }
+  .about-info-head h1 { font-size: 39px; }
+  .about-info-head > p { font-size: 13px; }
+  .about-page .about-section-heading { margin-top: 32px; }
+  .about-page .about-bottom-note { grid-template-columns: 1fr; }
+}
 @media (max-width: 920px) {
   .about-hero { grid-template-columns: 1fr .9fr; gap: 26px; }
   .about-pills { gap: 6px; }
