@@ -14,6 +14,59 @@ const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
 const heroProductImage = document.querySelector('#hero-product-image');
+const heroProductFrame = document.querySelector('.hero-product-frame');
+const heroArt = document.querySelector('.hero-art-real');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (heroArt && heroProductFrame && !reduceMotion.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let pointerFrame = 0;
+  const resetProductLight = () => {
+    heroProductFrame.style.setProperty('--shine-x', '50%');
+    heroProductFrame.style.setProperty('--shine-y', '42%');
+    heroProductFrame.style.setProperty('--parallax-x', '0px');
+    heroProductFrame.style.setProperty('--parallax-y', '0px');
+    heroProductFrame.style.setProperty('--frame-rotate', '0deg');
+  };
+
+  heroArt.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = requestAnimationFrame(() => {
+      const bounds = heroProductFrame.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+      const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+      heroProductFrame.style.setProperty('--shine-x', `${50 + x * 36}%`);
+      heroProductFrame.style.setProperty('--shine-y', `${42 + y * 36}%`);
+      heroProductFrame.style.setProperty('--parallax-x', `${x * -5}px`);
+      heroProductFrame.style.setProperty('--parallax-y', `${y * -5}px`);
+      heroProductFrame.style.setProperty('--frame-rotate', `${x * -1.2}deg`);
+      heroProductFrame.classList.add('is-interactive');
+    });
+  });
+  heroArt.addEventListener('pointerleave', () => {
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    heroProductFrame.classList.remove('is-interactive');
+    resetProductLight();
+  });
+}
+
+const progressBar = document.createElement('div');
+progressBar.className = 'scroll-progress';
+progressBar.setAttribute('aria-hidden', 'true');
+document.body.append(progressBar);
+let progressFrame = 0;
+const updateScrollProgress = () => {
+  if (progressFrame) return;
+  progressFrame = requestAnimationFrame(() => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    progressBar.style.transform = `scaleX(${Math.max(0, Math.min(1, progress))})`;
+    progressFrame = 0;
+  });
+};
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+updateScrollProgress();
+
 if (heroProductImage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const heroSlides = [
     { src: 'assets/images/products/barcelona-gold.jpg', alt: 'Oltin rangli metall kartada Barcelona logotipi namunasi' },
