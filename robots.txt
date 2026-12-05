@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://boburjon79.github.io/khorezm-card/sitemap.xml

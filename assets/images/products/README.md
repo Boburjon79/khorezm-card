@@ -1,10 +1,10 @@
-# Product photos
+# Product photo assets
 
-These are the card sample photos used by the site.
+These real product sample photos are available to the website:
 
-- `barcelona-gold.jpg` — gold Barcelona sample; first image on the home page.
-- `porsche-rose-neon.jpg` — Porsche sample under neon lights; order page.
-- `porsche-rose-blue.jpg` — Porsche sample under blue and green lights; home carousel.
-- `porsche-rose-interior.jpg` — Porsche sample in a car interior; home carousel and card page.
+- `barcelona-gold.jpg` — Barcelona design sample.
+- `porsche-rose-neon.jpg` — Porsche design photographed under neon lights.
+- `porsche-rose-blue.jpg` — Porsche design photographed under blue and green lights.
+- `porsche-rose-interior.jpg` — Porsche design photographed in a car interior.
 
-The home carousel order and captions are in `app.js`. Keep each image name in sync with its references there and in the page HTML.
+The home page uses the separate Xiva, New York, decorative-pattern, and London sample photographs from the repository root. The 3D card is a visual mockup; its placeholder details are not payment data.
