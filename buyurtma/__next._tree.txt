@@ -1,5 +1,5 @@
-:HL["/khorezm-card/_next/static/css/3e193fe7740a5561.css","style"]
+:HL["/khorezm-card/_next/static/css/7cb109a920b54d86.css","style"]
 :HL["/khorezm-card/logo.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"buyurtma","h":96,"c":"$Q2"}]]
-0:{"b":"UnWPkIFUaaIC9lMImUZgQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"gSXLJu4GL01qjKXZYfYXw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
