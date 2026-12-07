@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Khorezm Card KH belgisi">
+  <defs>
+    <linearGradient id="metal" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff3d2" />
+      <stop offset=".52" stop-color="#dfc58c" />
+      <stop offset="1" stop-color="#b29258" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#metal)" />
+  <rect x="3.5" y="3.5" width="57" height="57" rx="15.5" fill="none" stroke="#fff8e7" stroke-opacity=".76" />
+  <text x="32" y="41" text-anchor="middle" fill="#17231b" font-family="Georgia,serif" font-size="22" font-weight="700" letter-spacing="1">KH</text>
+</svg>

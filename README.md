@@ -1,13 +1,24 @@
 # Khorezm Card
 
-Metall kartalar uchun o‘zbekcha, mobilga mos tanishtiruv va buyurtma sayti.
+Next.js, React va Tailwind CSS’da qurilgan o‘zbek tilidagi metall karta sayti. Bosh sahifa, karta haqida, afzalliklar, savollar, buyurtma va interaktiv dizayn studiyasi mavjud.
 
-## Ishga tushirish
+## Mahalliy ishga tushirish
 
-`index.html` faylini brauzerda oching. Sayt hozircha alohida server yoki paket o‘rnatishni talab qilmaydi.
+```bash
+npm install
+npm run dev
+```
 
-## Buyurtma qanday ishlaydi?
+Sayt `http://localhost:3000/khorezm-card/` manzilida ochiladi.
 
-Forma buyurtma ma’lumotlarini tekshiradi va Telegram ulashish oynasida tayyor xabarni ochadi. U yerdan `@QadamboyevBoburjon` chatini tanlab yuboring. Sayt mijoz ma’lumotlarini serverga saqlamaydi. Tanlangan dizayn rasmi faqat shu brauzerda oldindan ko‘rsatiladi; buyurtma xabarini yuborayotganda rasmni Telegram chatiga o‘zingiz biriktiring.
+## GitHub Pages uchun yig‘ish
 
-Telefon raqami, narx, muddat yoki xizmat shartlarini o‘zgartirish uchun `index.html` ichidagi matnlarni yangilang. Telegram manzilini `app.js` ichida yangilash mumkin.
+```bash
+npm run build
+```
+
+Statik sayt `out/` papkasida yaratiladi va mavjud GitHub Pages branch sozlamasi bilan mos bo‘lishi uchun repo ildiziga ko‘chiriladi. Eski `.html` manzillari yangi sahifalarga yo‘naltiriladi. Nashr qilish uchun o‘zgarishlarni commit qilib, GitHub’ga push qiling.
+
+## Buyurtma
+
+Forma ma’lumotlarni tekshiradi va `@QadamboyevBoburjon` Telegram chatiga tayyor xabar ochadi. Mijoz xabarni ko‘rib, o‘zi yuboradi. Tanlangan dizayn rasmini Telegram’da alohida biriktirish kerak; sayt mijoz ma’lumotlarini saqlamaydi.
