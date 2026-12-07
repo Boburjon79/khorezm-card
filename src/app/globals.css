@@ -1,7 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-y
+yy
 :root{--ink:#10120f;--paper:#f1efe8;--muted:#a8a99e;--line:rgba(238,235,222,.13);--gold:#c9a86a;--lime:#d8ed8b;--green:#1e2b22;--font-sans:Arial,Helvetica,sans-serif;--font-display:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--ink)}
