@@ -137,7 +137,7 @@ if (problemForm) {
       '',
       `Muammo yoki savol: ${message}`,
     ].join('\n');
-    const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/QadamboyevBoburjon')}&text=${encodeURIComponent(details)}`;
+    const telegramUrl = `https://t.me/QadamboyevBoburjon?text=${encodeURIComponent(details)}`;
     problemFallback.href = telegramUrl;
     const telegramWindow = window.open(telegramUrl, '_blank');
 
@@ -209,7 +209,7 @@ if (orderForm) {
       '',
       'Iltimos, yakuniy narx va tayyor bo‘lish vaqtini ayting.',
     ];
-    const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/QadamboyevBoburjon')}&text=${encodeURIComponent(details.join('\n'))}`;
+    const telegramUrl = `https://t.me/QadamboyevBoburjon?text=${encodeURIComponent(details.join('\n'))}`;
     const telegramWindow = window.open(telegramUrl, '_blank');
     if (!telegramWindow) {
       statusMessage.textContent = 'Telegram oynasi ochilmadi. Brauzeringizda yangi oynalarga ruxsat bering yoki Telegram havolasini oching: t.me/QadamboyevBoburjon.';
