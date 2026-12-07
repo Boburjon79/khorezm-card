@@ -1,4 +1,4 @@
-# Khorezm Card
+﻿# Khorezm Card
 
 Metall kartalar uchun o‘zbekcha, mobilga mos tanishtiruv va buyurtma sayti.
 
@@ -8,6 +8,6 @@ Metall kartalar uchun o‘zbekcha, mobilga mos tanishtiruv va buyurtma sayti.
 
 ## Buyurtma qanday ishlaydi?
 
-Forma buyurtma ma’lumotlarini tekshiradi va Telegram ulashish oynasida tayyor xabarni ochadi. U yerdan `@QadamboyevBoburjon` chatini tanlab yuboring. Sayt mijoz ma’lumotlarini serverga saqlamaydi. Tanlangan dizayn rasmi faqat shu brauzerda oldindan ko‘rsatiladi; buyurtma xabarini yuborayotganda rasmni Telegram chatiga o‘zingiz biriktiring.
+Forma buyurtma ma’lumotlarini tekshiradi va WhatsApp’da `+998 99 608 4025` raqamiga tayyor xabar ochadi. Sayt mijoz ma’lumotlarini serverga saqlamaydi. Tanlangan dizayn rasmi faqat shu brauzerda oldindan ko‘rsatiladi; buyurtma xabarini yuborayotganda mijoz rasmni WhatsApp chatiga o‘zi biriktirishi kerak.
 
-Telefon raqami, narx, muddat yoki xizmat shartlarini o‘zgartirish uchun `index.html` ichidagi matnlarni yangilang. Telegram manzilini `app.js` ichida yangilash mumkin.
+Telefon raqami, narx, muddat yoki xizmat shartlarini o‘zgartirish uchun `index.html` ichidagi matnlarni yangilang. Buyurtma raqamini `app.js` ichidagi `wa.me` manzilidan o‘zgartirish mumkin.

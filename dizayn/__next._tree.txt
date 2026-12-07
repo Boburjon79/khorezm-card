@@ -1,5 +1,0 @@
-:HL["/khorezm-card/_next/static/css/1544b7421f779c5a.css","style"]
-:HL["/khorezm-card/logo.svg","image"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"dizayn","h":96,"c":"$Q2"}]]
-0:{"b":"MhxyvqEmcw8lySnNkJOox","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
