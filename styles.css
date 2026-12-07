@@ -1012,7 +1012,6 @@ h1 em, h2 em { color: #d5ad69; }
   .form-heading { font-size: 9px; }
 }
 
-
 /* Keep every page link available on phones. */
 @media (max-width: 620px) {
   .site-header { height: auto; min-height: 66px; flex-wrap: wrap; row-gap: 0; padding: 8px 12px 0; }

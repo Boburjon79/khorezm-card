@@ -137,18 +137,18 @@ if (problemForm) {
       '',
       `Muammo yoki savol: ${message}`,
     ].join('\n');
-    const whatsappUrl = `https://wa.me/998996084025?text=${encodeURIComponent(details)}`;
-    problemFallback.href = whatsappUrl;
-    const whatsappWindow = window.open(whatsappUrl, '_blank');
+    const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/QadamboyevBoburjon')}&text=${encodeURIComponent(details)}`;
+    problemFallback.href = telegramUrl;
+    const telegramWindow = window.open(telegramUrl, '_blank');
 
-    if (!whatsappWindow) {
-      problemStatus.textContent = 'WhatsApp avtomatik ochilmadi. Quyidagi tugma orqali davom eting.';
+    if (!telegramWindow) {
+      problemStatus.textContent = 'Telegram avtomatik ochilmadi. Quyidagi tugma orqali davom eting.';
       problemFallback.hidden = false;
       return;
     }
 
-    whatsappWindow.opener = null;
-    problemStatus.textContent = 'Xabar WhatsApp’da tayyor. Tekshirib, yuborish tugmasini bosing.';
+    telegramWindow.opener = null;
+    problemStatus.textContent = 'Telegramda @QadamboyevBoburjon chatini tanlang, xabarni tekshirib yuboring.';
     problemFallback.hidden = true;
   });
 }
@@ -209,16 +209,16 @@ if (orderForm) {
       '',
       'Iltimos, yakuniy narx va tayyor bo‘lish vaqtini ayting.',
     ];
-    const whatsappUrl = `https://wa.me/998996084025?text=${encodeURIComponent(details.join('\n'))}`;
-    const whatsappWindow = window.open(whatsappUrl, '_blank');
-    if (!whatsappWindow) {
-      statusMessage.textContent = 'WhatsApp oynasi ochilmadi. Brauzeringizda yangi oynalarga ruxsat bering yoki telefon raqamiga qo‘ng‘iroq qiling.';
+    const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/QadamboyevBoburjon')}&text=${encodeURIComponent(details.join('\n'))}`;
+    const telegramWindow = window.open(telegramUrl, '_blank');
+    if (!telegramWindow) {
+      statusMessage.textContent = 'Telegram oynasi ochilmadi. Brauzeringizda yangi oynalarga ruxsat bering yoki Telegram havolasini oching: t.me/QadamboyevBoburjon.';
       return;
     }
-    whatsappWindow.opener = null;
+    telegramWindow.opener = null;
     statusMessage.textContent = fileInput.files.length
-      ? 'Buyurtma matni tayyor. WhatsApp chatida tanlagan rasmingizni ham alohida yuboring.'
-      : 'Buyurtma matni WhatsApp’da tayyor. Yuborishdan oldin ma’lumotlarni tekshiring.';
+      ? 'Telegramda @QadamboyevBoburjon chatini tanlang, xabarni yuboring va tanlagan rasmingizni ham alohida biriktiring.'
+      : 'Telegramda @QadamboyevBoburjon chatini tanlang, xabarni tekshirib yuboring.';
   });
 
 }
